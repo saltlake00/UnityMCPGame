@@ -132,6 +132,7 @@ MonoBehaviour:
   attackDamage: 8
   attackCooldown: 1
   target: {fileID: 0}
+  expOrbPrefab: {fileID: 7418383878559727198, guid: 4366f477ae405eb46821415e5f62136a, type: 3}
 --- !u!1 &3329306088104806582
 GameObject:
   m_ObjectHideFlags: 0

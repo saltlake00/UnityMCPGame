@@ -8,6 +8,7 @@ public class EnemyDummy : MonoBehaviour
     public float attackDamage = 8f;
     public float attackCooldown = 1f;
     public Transform target;
+    public GameObject expOrbPrefab;
 
     private float currentHealth;
     private float attackTimer;
@@ -87,8 +88,12 @@ void Update()
         if (rend != null) rend.material.color = originalColor;
     }
 
-    void Die()
+void Die()
     {
+        if (expOrbPrefab != null)
+        {
+            Instantiate(expOrbPrefab, transform.position, Quaternion.identity);
+        }
         Destroy(gameObject);
     }
 }

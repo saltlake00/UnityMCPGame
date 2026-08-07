@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/UI/LevelUpOverlay.uss" />
+    <ui:VisualElement name="LevelUpOverlay" class="levelup-overlay">
+        <ui:Label text="레벨 업!" class="levelup-title" />
+        <ui:VisualElement class="card-row">
+            <ui:Button name="Card0" class="card-button">
+                <ui:Label name="Card0Title" text="옵션 1" class="card-title" />
+                <ui:Label name="Card0Desc" text="설명" class="card-desc" />
+            </ui:Button>
+            <ui:Button name="Card1" class="card-button">
+                <ui:Label name="Card1Title" text="옵션 2" class="card-title" />
+                <ui:Label name="Card1Desc" text="설명" class="card-desc" />
+            </ui:Button>
+            <ui:Button name="Card2" class="card-button">
+                <ui:Label name="Card2Title" text="옵션 3" class="card-title" />
+                <ui:Label name="Card2Desc" text="설명" class="card-desc" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

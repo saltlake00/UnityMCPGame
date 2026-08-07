@@ -65,6 +65,12 @@ public class PlayerHealth : MonoBehaviour
         if (evade != null) evade.enabled = false;
     }
 
+    public void IncreaseMaxHealth(float amount)
+    {
+        maxHealth += amount;
+        CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
+    }
+
     public void Respawn()
     {
         CurrentHealth = maxHealth;

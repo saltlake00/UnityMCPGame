@@ -4,6 +4,16 @@
         <ui:VisualElement name="StatPanel" class="stat-panel">
             <ui:Label text="플레이어 스탯" class="stat-title" />
             <ui:VisualElement class="stat-row">
+                <ui:Label text="레벨" class="stat-label" />
+                <ui:Label name="LevelValue" text="Lv.1" class="stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="경험치" class="stat-label" />
+                <ui:VisualElement name="ExpBarBg" class="cooldown-bar-bg">
+                    <ui:VisualElement name="ExpBarFill" class="exp-bar-fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
                 <ui:Label text="체력" class="stat-label" />
                 <ui:VisualElement name="HealthBarBg" class="cooldown-bar-bg">
                     <ui:VisualElement name="HealthBarFill" class="health-bar-fill" />

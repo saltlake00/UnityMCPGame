@@ -1,0 +1,61 @@
+.levelup-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    align-items: center;
+    justify-content: center;
+}
+
+.levelup-title {
+    color: rgb(120, 230, 210);
+    font-size: 32px;
+    -unity-font-style: bold;
+    margin-bottom: 24px;
+}
+
+.card-row {
+    flex-direction: row;
+}
+
+.card-button {
+    width: 200px;
+    height: 220px;
+    margin-left: 12px;
+    margin-right: 12px;
+    background-color: rgba(20, 24, 30, 0.9);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: rgba(80, 220, 200, 0.5);
+    border-right-color: rgba(80, 220, 200, 0.5);
+    border-top-color: rgba(80, 220, 200, 0.5);
+    border-bottom-color: rgba(80, 220, 200, 0.5);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    white-space: normal;
+}
+
+.card-title {
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-bottom: 10px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.card-desc {
+    color: rgb(200, 200, 205);
+    font-size: 13px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}

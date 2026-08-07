@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/UI/WaveNotification.uss" />
+    <ui:VisualElement name="WaveRoot" class="wave-root">
+        <ui:Label name="WaveText" text="WAVE 1" class="wave-text" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -9,6 +9,7 @@ public class StatPanelUI : MonoBehaviour
     public SwordEvade evade;
     public PlayerHealth health;
     public AutoProjectileWeapon autoWeapon;
+    public PlayerLevel level;
 
     private Label moveSpeedLabel;
     private Label attackLabel;
@@ -22,6 +23,8 @@ public class StatPanelUI : MonoBehaviour
     private Label deathStatusLabel;
     private Label autoDamageLabel;
     private Label autoRangeLabel;
+    private Label levelValueLabel;
+    private VisualElement expBarFill;
 
 void OnEnable()
     {
@@ -38,8 +41,10 @@ void OnEnable()
         deathStatusLabel = root.Q<Label>("DeathStatusValue");
         autoDamageLabel = root.Q<Label>("AutoDamageValue");
         autoRangeLabel = root.Q<Label>("AutoRangeValue");
+        levelValueLabel = root.Q<Label>("LevelValue");
+        expBarFill = root.Q<VisualElement>("ExpBarFill");
 
-        if (movement == null || dash == null || evade == null || health == null || autoWeapon == null)
+        if (movement == null || dash == null || evade == null || health == null || autoWeapon == null || level == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player != null)
@@ -49,6 +54,7 @@ void OnEnable()
                 if (evade == null) evade = player.GetComponent<SwordEvade>();
                 if (health == null) health = player.GetComponent<PlayerHealth>();
                 if (autoWeapon == null) autoWeapon = player.GetComponent<AutoProjectileWeapon>();
+                if (level == null) level = player.GetComponent<PlayerLevel>();
             }
         }
     }
@@ -85,6 +91,16 @@ void Update()
         {
             if (autoDamageLabel != null) autoDamageLabel.text = autoWeapon.projectileDamage.ToString("F0");
             if (autoRangeLabel != null) autoRangeLabel.text = autoWeapon.targetRange.ToString("F0") + "m";
+        }
+
+        if (level != null)
+        {
+            if (levelValueLabel != null) levelValueLabel.text = "Lv." + level.Level;
+            if (expBarFill != null)
+            {
+                float expRatio = level.ExpToNextLevel > 0f ? Mathf.Clamp01(level.CurrentExp / level.ExpToNextLevel) : 0f;
+                expBarFill.style.width = new Length(expRatio * 100f, LengthUnit.Percent);
+            }
         }
 
         if (health != null)
