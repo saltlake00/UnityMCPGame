@@ -4,9 +4,13 @@ public class EnemyDummy : MonoBehaviour
 {
     public float maxHealth = 50f;
     public float moveSpeed = 2f;
+    public float attackRange = 1.2f;
+    public float attackDamage = 8f;
+    public float attackCooldown = 1f;
     public Transform target;
 
     private float currentHealth;
+    private float attackTimer;
     private Renderer rend;
     private Color originalColor;
 
@@ -23,16 +27,38 @@ public class EnemyDummy : MonoBehaviour
         }
     }
 
-    void Update()
+void Update()
     {
         if (target == null) return;
 
-        Vector3 dir = target.position - transform.position;
-        dir.y = 0f;
-        if (dir.sqrMagnitude > 0.01f)
+        Vector3 toTarget = target.position - transform.position;
+        toTarget.y = 0f;
+        float distance = toTarget.magnitude;
+
+        if (distance > attackRange)
         {
-            transform.position += dir.normalized * moveSpeed * Time.deltaTime;
-            transform.rotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
+            Vector3 dir = toTarget.normalized;
+            transform.position += dir * moveSpeed * Time.deltaTime;
+            transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
+        }
+        else if (toTarget.sqrMagnitude > 0.0001f)
+        {
+            transform.rotation = Quaternion.LookRotation(toTarget.normalized, Vector3.up);
+        }
+
+        if (attackTimer > 0f)
+        {
+            attackTimer -= Time.deltaTime;
+        }
+
+        if (distance <= attackRange && attackTimer <= 0f)
+        {
+            PlayerHealth health = target.GetComponent<PlayerHealth>();
+            if (health != null)
+            {
+                health.TakeDamage(attackDamage);
+            }
+            attackTimer = attackCooldown;
         }
     }
 

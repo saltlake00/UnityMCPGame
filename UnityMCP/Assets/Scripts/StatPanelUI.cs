@@ -7,6 +7,7 @@ public class StatPanelUI : MonoBehaviour
     public SwordMovement movement;
     public SwordChargeDash dash;
     public SwordEvade evade;
+    public PlayerHealth health;
 
     private Label moveSpeedLabel;
     private Label attackLabel;
@@ -15,6 +16,9 @@ public class StatPanelUI : MonoBehaviour
     private Label stateLabel;
     private VisualElement evadeCooldownFill;
     private Label evadeStatusLabel;
+    private VisualElement healthBarFill;
+    private Label healthValueLabel;
+    private Label deathStatusLabel;
 
 void OnEnable()
     {
@@ -26,8 +30,11 @@ void OnEnable()
         stateLabel = root.Q<Label>("StateValue");
         evadeCooldownFill = root.Q<VisualElement>("EvadeCooldownBarFill");
         evadeStatusLabel = root.Q<Label>("EvadeStatusValue");
+        healthBarFill = root.Q<VisualElement>("HealthBarFill");
+        healthValueLabel = root.Q<Label>("HealthValue");
+        deathStatusLabel = root.Q<Label>("DeathStatusValue");
 
-        if (movement == null || dash == null || evade == null)
+        if (movement == null || dash == null || evade == null || health == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player != null)
@@ -35,6 +42,7 @@ void OnEnable()
                 if (movement == null) movement = player.GetComponent<SwordMovement>();
                 if (dash == null) dash = player.GetComponent<SwordChargeDash>();
                 if (evade == null) evade = player.GetComponent<SwordEvade>();
+                if (health == null) health = player.GetComponent<PlayerHealth>();
             }
         }
     }
@@ -64,6 +72,23 @@ void Update()
             if (evadeStatusLabel != null)
             {
                 evadeStatusLabel.text = evade.IsEvading ? "Evading" : (ratio > 0f ? evade.CooldownRemaining.ToString("F1") + "s" : "Ready");
+            }
+        }
+
+        if (health != null)
+        {
+            float hpRatio = health.MaxHealth > 0f ? Mathf.Clamp01(health.CurrentHealth / health.MaxHealth) : 0f;
+            if (healthBarFill != null)
+            {
+                healthBarFill.style.width = new Length(hpRatio * 100f, LengthUnit.Percent);
+            }
+            if (healthValueLabel != null)
+            {
+                healthValueLabel.text = health.CurrentHealth.ToString("F0") + "/" + health.MaxHealth.ToString("F0");
+            }
+            if (deathStatusLabel != null)
+            {
+                deathStatusLabel.text = health.IsDead ? "사망 - R키로 재시작" : "";
             }
         }
     }
