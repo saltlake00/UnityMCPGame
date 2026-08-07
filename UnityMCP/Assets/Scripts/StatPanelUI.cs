@@ -8,6 +8,7 @@ public class StatPanelUI : MonoBehaviour
     public SwordChargeDash dash;
     public SwordEvade evade;
     public PlayerHealth health;
+    public AutoProjectileWeapon autoWeapon;
 
     private Label moveSpeedLabel;
     private Label attackLabel;
@@ -19,6 +20,8 @@ public class StatPanelUI : MonoBehaviour
     private VisualElement healthBarFill;
     private Label healthValueLabel;
     private Label deathStatusLabel;
+    private Label autoDamageLabel;
+    private Label autoRangeLabel;
 
 void OnEnable()
     {
@@ -33,8 +36,10 @@ void OnEnable()
         healthBarFill = root.Q<VisualElement>("HealthBarFill");
         healthValueLabel = root.Q<Label>("HealthValue");
         deathStatusLabel = root.Q<Label>("DeathStatusValue");
+        autoDamageLabel = root.Q<Label>("AutoDamageValue");
+        autoRangeLabel = root.Q<Label>("AutoRangeValue");
 
-        if (movement == null || dash == null || evade == null || health == null)
+        if (movement == null || dash == null || evade == null || health == null || autoWeapon == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player != null)
@@ -43,6 +48,7 @@ void OnEnable()
                 if (dash == null) dash = player.GetComponent<SwordChargeDash>();
                 if (evade == null) evade = player.GetComponent<SwordEvade>();
                 if (health == null) health = player.GetComponent<PlayerHealth>();
+                if (autoWeapon == null) autoWeapon = player.GetComponent<AutoProjectileWeapon>();
             }
         }
     }
@@ -73,6 +79,12 @@ void Update()
             {
                 evadeStatusLabel.text = evade.IsEvading ? "Evading" : (ratio > 0f ? evade.CooldownRemaining.ToString("F1") + "s" : "Ready");
             }
+        }
+
+        if (autoWeapon != null)
+        {
+            if (autoDamageLabel != null) autoDamageLabel.text = autoWeapon.projectileDamage.ToString("F0");
+            if (autoRangeLabel != null) autoRangeLabel.text = autoWeapon.targetRange.ToString("F0") + "m";
         }
 
         if (health != null)

@@ -34,6 +34,14 @@
                 <ui:Label name="StateValue" text="Idle" class="stat-value" />
             </ui:VisualElement>
             <ui:VisualElement class="stat-row">
+                <ui:Label text="자동공격 데미지" class="stat-label" />
+                <ui:Label name="AutoDamageValue" text="10" class="stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="자동공격 사거리" class="stat-label" />
+                <ui:Label name="AutoRangeValue" text="12m" class="stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
                 <ui:Label text="회피" class="stat-label" />
                 <ui:VisualElement name="EvadeCooldownBarBg" class="cooldown-bar-bg">
                     <ui:VisualElement name="EvadeCooldownBarFill" class="cooldown-bar-fill" />
