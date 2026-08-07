@@ -33,6 +33,7 @@ public class SwordChargeDash : MonoBehaviour
     public float ChargeLevel { get; private set; }
 
     private SwordMovement movement;
+    private SwordEvade evade;
     private Transform cam;
     private float chargeTimer;
     private float dashTimer;
@@ -42,9 +43,10 @@ public class SwordChargeDash : MonoBehaviour
     private float dashDistance;
     private readonly HashSet<Collider> hitThisDash = new HashSet<Collider>();
 
-    void Awake()
+void Awake()
     {
         movement = GetComponent<SwordMovement>();
+        evade = GetComponent<SwordEvade>();
         cam = Camera.main != null ? Camera.main.transform : null;
         if (chargeVFX != null) chargeVFX.Stop();
         if (dashTrailVFX != null) dashTrailVFX.emitting = false;
@@ -58,12 +60,13 @@ void Update()
         var kb = Keyboard.current;
         bool pressDown = (mouse != null && mouse.leftButton.wasPressedThisFrame) || (kb != null && kb.eKey.wasPressedThisFrame);
         bool pressUp = (mouse != null && mouse.leftButton.wasReleasedThisFrame) || (kb != null && kb.eKey.wasReleasedThisFrame);
+        bool evading = evade != null && evade.IsEvading;
 
         switch (State)
         {
             case DashState.Idle:
-                movement.moveSpeedMultiplier = 1f;
-                if (pressDown)
+                movement.moveSpeedMultiplier = evading ? 0f : 1f;
+                if (!evading && pressDown)
                 {
                     StartCharging();
                 }

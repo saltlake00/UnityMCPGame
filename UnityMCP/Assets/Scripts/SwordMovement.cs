@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class SwordMovement : MonoBehaviour
 {
-    public float moveSpeed = 6f;
+    public float moveSpeed = 9f;
 
     [HideInInspector] public float moveSpeedMultiplier = 1f;
 

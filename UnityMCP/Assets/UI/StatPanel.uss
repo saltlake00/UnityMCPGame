@@ -1,0 +1,53 @@
+.stat-panel-root {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.stat-panel {
+    background-color: rgba(10, 12, 16, 0.78);
+    border-radius: 8px;
+    padding: 12px 16px 14px 16px;
+    border-width: 1px;
+    border-color: rgba(80, 220, 200, 0.55);
+    min-width: 220px;
+}
+
+.stat-title {
+    color: rgb(120, 230, 210);
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+}
+
+.stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    color: rgb(200, 200, 205);
+    font-size: 13px;
+}
+
+.stat-value {
+    color: rgb(255, 255, 255);
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+.cooldown-bar-bg {
+    width: 100px;
+    height: 10px;
+    align-self: center;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.cooldown-bar-fill {
+    height: 100%;
+    width: 100%;
+    background-color: rgb(90, 220, 255);
+}

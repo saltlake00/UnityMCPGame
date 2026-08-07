@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/UI/StatPanel.uss" />
+    <ui:VisualElement name="StatPanelRoot" class="stat-panel-root">
+        <ui:VisualElement name="StatPanel" class="stat-panel">
+            <ui:Label text="플레이어 스탯" class="stat-title" />
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="이동속도" class="stat-label" />
+                <ui:Label name="MoveSpeedValue" text="9.0" class="stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="공격력" class="stat-label" />
+                <ui:Label name="AttackValue" text="20" class="stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="완충 크리티컬" class="stat-label" />
+                <ui:Label name="ChargeValue" text="x2.0" class="stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="대시 거리" class="stat-label" />
+                <ui:Label name="DashRangeValue" text="3~10m" class="stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="상태" class="stat-label" />
+                <ui:Label name="StateValue" text="Idle" class="stat-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="회피" class="stat-label" />
+                <ui:VisualElement name="EvadeCooldownBarBg" class="cooldown-bar-bg">
+                    <ui:VisualElement name="EvadeCooldownBarFill" class="cooldown-bar-fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label text="" class="stat-label" />
+                <ui:Label name="EvadeStatusValue" text="Ready" class="stat-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
