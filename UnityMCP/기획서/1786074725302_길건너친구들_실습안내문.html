@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실습 안내: 길건너 친구들 모작 만들기</title>
+<style>
+  :root{
+    --bg:#f7f8fb;
+    --card:#ffffff;
+    --ink:#1f2430;
+    --sub:#5b6472;
+    --line:#e6e8ee;
+    --blue:#3b6ff2;
+    --blue-soft:#eaf0ff;
+    --green:#2fa86a;
+    --green-soft:#e7f7ee;
+    --orange:#f2883b;
+    --red:#e5484d;
+    --grid-bg:#fbfbfd;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Apple SD Gothic Neo','Malgun Gothic','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:40px 24px 80px;}
+  header.hero{
+    text-align:center;
+    padding:36px 24px;
+    background:linear-gradient(135deg,#3b6ff2,#6b8cff);
+    border-radius:20px;
+    color:#fff;
+    margin-bottom:32px;
+  }
+  header.hero h1{margin:0 0 8px;font-size:28px;}
+  header.hero .env{
+    display:inline-block;
+    margin-top:10px;
+    background:rgba(255,255,255,0.18);
+    padding:6px 16px;
+    border-radius:999px;
+    font-size:14px;
+  }
+  h2.section-title{
+    font-size:20px;
+    margin:40px 0 16px;
+    padding-left:12px;
+    border-left:4px solid var(--blue);
+  }
+  .prep-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 24px;
+  }
+  .checklist{list-style:none;margin:0;padding:0;}
+  .checklist li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:6px 0;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .checklist li::before{
+    content:"";
+    flex:0 0 18px;
+    width:18px;height:18px;
+    margin-top:2px;
+    border:2px solid var(--sub);
+    border-radius:5px;
+    background:#fff;
+  }
+  .step{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 28px;
+    margin-bottom:22px;
+  }
+  .step-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .step-num{
+    flex:0 0 auto;
+    width:34px;height:34px;
+    border-radius:10px;
+    background:var(--blue-soft);
+    color:var(--blue);
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+  }
+  .step-head h3{margin:0;font-size:18px;}
+  .step-body{
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .step-desc{flex:1 1 260px;min-width:220px;}
+  .step-desc ul{margin:0 0 16px;padding-left:20px;font-size:14.5px;color:var(--ink);}
+  .step-desc ul li{margin-bottom:6px;}
+  .step-img{
+    flex:1 1 300px;
+    min-width:260px;
+    background:var(--grid-bg);
+    border:1px solid var(--line);
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px;
+  }
+  .step-img svg{width:100%;height:auto;display:block;}
+  .checklist-box{
+    margin-top:4px;
+    background:var(--green-soft);
+    border-radius:12px;
+    padding:12px 16px;
+  }
+  .checklist-box .checklist li{font-size:14px;}
+  .checklist-box .checklist li::before{border-color:var(--green);}
+  footer{
+    text-align:center;
+    color:var(--sub);
+    font-size:13px;
+    margin-top:40px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🎮 실습 안내: 『길건너 친구들』 모작 만들기</h1>
+    <div class="env">개발 환경: Unity + Claude Pro (MCP 연동)</div>
+  </header>
+
+  <section>
+    <h2 class="section-title">실습 개요</h2>
+    <p style="font-size:15px;">Unity 엔진과 Claude Pro(MCP 연동)를 활용하여 모바일 게임 『길건너 친구들』의 핵심 플레이 방식을 모작으로 구현합니다.</p>
+  </section>
+
+  <section>
+    <h2 class="section-title">제작 순서 및 필수 구성 요소</h2>
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-head"><div class="step-num">1</div><h3>프로젝트 기본 세팅</h3></div>
+      <div class="step-body">
+        <div class="step-desc">
+          <ul>
+            <li>씬(Scene) 구성 및 기본 조명</li>
+            <li>바닥/배경이 될 기본 지형(플레인 또는 타일) 배치</li>
+            <li>카메라를 게임에 맞는 각도(쿼터뷰 혹은 아이소메트릭)로 배치</li>
+          </ul>
+          <div class="checklist-box">
+            <ul class="checklist">
+              <li>빈 씬에서 플레이 버튼을 눌렀을 때 오류 없이 실행됨</li>
+              <li>카메라 각도가 길건너 친구들과 유사한 시점으로 설정됨</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-img">
+          <svg viewBox="0 0 320 220">
+            <rect width="320" height="220" fill="#fbfbfd"/>
+            <!-- isometric ground tiles -->
+            <g transform="translate(160,150)">
+              <polygon points="0,-30 60,0 0,30 -60,0" fill="#dcecff" stroke="#b9d3f5"/>
+              <polygon points="0,-60 60,-30 0,0 -60,-30" fill="#eaf3ff" stroke="#b9d3f5"/>
+              <polygon points="60,0 120,-30 60,-60 0,-30" fill="#eaf3ff" stroke="#b9d3f5"/>
+              <polygon points="-60,0 0,-30 -60,-60 -120,-30" fill="#eaf3ff" stroke="#b9d3f5"/>
+              <polygon points="0,0 60,30 0,60 -60,30" fill="#dcecff" stroke="#b9d3f5"/>
+            </g>
+            <!-- sun -->
+            <circle cx="60" cy="40" r="14" fill="#f2883b"/>
+            <g stroke="#f2883b" stroke-width="2">
+              <line x1="60" y1="12" x2="60" y2="20"/>
+              <line x1="60" y1="60" x2="60" y2="68"/>
+              <line x1="32" y1="40" x2="40" y2="40"/>
+              <line x1="80" y1="40" x2="88" y2="40"/>
+            </g>
+            <!-- camera icon -->
+            <g transform="translate(240,50)">
+              <rect x="-16" y="-10" width="32" height="20" rx="4" fill="#3b6ff2"/>
+              <polygon points="16,-6 30,-14 30,6 16,-2" fill="#3b6ff2"/>
+              <circle cx="0" cy="0" r="6" fill="#eaf0ff"/>
+            </g>
+            <line x1="228" y1="60" x2="170" y2="115" stroke="#3b6ff2" stroke-dasharray="4 4" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-head"><div class="step-num">2</div><h3>플레이어 캐릭터와 이동</h3></div>
+      <div class="step-body">
+        <div class="step-desc">
+          <ul>
+            <li>플레이어 오브젝트(캐릭터) 생성</li>
+            <li>격자 단위(grid-based) 이동 구현 (상/하/좌/우 한 칸씩 점프하듯 이동)</li>
+            <li>키보드 입력(방향키 또는 WASD) 처리</li>
+          </ul>
+          <div class="checklist-box">
+            <ul class="checklist">
+              <li>캐릭터가 부드러운 이동이 아닌 "한 칸씩 점프" 방식으로 움직임</li>
+              <li>화면 밖(맵 경계)으로 나가지 않도록 제한 처리</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-img">
+          <svg viewBox="0 0 320 220">
+            <rect width="320" height="220" fill="#fbfbfd"/>
+            <!-- boundary -->
+            <rect x="70" y="30" width="180" height="160" fill="none" stroke="#c9cfda" stroke-width="2" stroke-dasharray="6 4" rx="6"/>
+            <!-- 3x3 grid -->
+            <g stroke="#d8dee8" stroke-width="1.5" fill="#ffffff">
+              <rect x="100" y="60" width="40" height="40"/>
+              <rect x="140" y="60" width="40" height="40"/>
+              <rect x="180" y="60" width="40" height="40"/>
+              <rect x="100" y="100" width="40" height="40"/>
+              <rect x="140" y="100" width="40" height="40" fill="#eaf0ff"/>
+              <rect x="180" y="100" width="40" height="40"/>
+              <rect x="100" y="140" width="40" height="40"/>
+              <rect x="140" y="140" width="40" height="40"/>
+              <rect x="180" y="140" width="40" height="40"/>
+            </g>
+            <!-- player -->
+            <circle cx="160" cy="120" r="12" fill="#f2883b"/>
+            <!-- arrows -->
+            <g stroke="#3b6ff2" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+              <line x1="160" y1="108" x2="160" y2="82"/>
+              <line x1="160" y1="132" x2="160" y2="158"/>
+              <line x1="148" y1="120" x2="122" y2="120"/>
+              <line x1="172" y1="120" x2="198" y2="120"/>
+            </g>
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#3b6ff2"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-head"><div class="step-num">3</div><h3>맵(레인) 시스템 설계</h3></div>
+      <div class="step-body">
+        <div class="step-desc">
+          <ul>
+            <li>레인 종류 정의: 잔디(안전지대), 도로(차량 지나감), 강(통나무 타야 함), 철로 등</li>
+            <li>레인을 절차적으로 이어 붙이는 생성 로직 (플레이어가 전진할수록 새로운 레인이 앞에 계속 생성)</li>
+            <li>레인 타입에 따른 시각적 구분(색상/텍스처)</li>
+          </ul>
+          <div class="checklist-box">
+            <ul class="checklist">
+              <li>최소 2종류 이상의 레인(예: 안전지대, 도로)이 구현됨</li>
+              <li>플레이어가 전진하면 새로운 레인이 앞쪽에 자동으로 생성됨</li>
+              <li>뒤쪽 레인은 필요 시 제거(오브젝트 풀링 고려)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-img">
+          <svg viewBox="0 0 320 220">
+            <rect width="320" height="220" fill="#fbfbfd"/>
+            <g font-family="sans-serif" font-size="11" fill="#5b6472">
+              <rect x="40" y="20" width="240" height="28" fill="#cdeedd" stroke="#a9dcc2"/>
+              <text x="150" y="38" text-anchor="middle">잔디 (안전)</text>
+              <rect x="40" y="52" width="240" height="28" fill="#c7ccd6" stroke="#aeb4c2"/>
+              <text x="150" y="70" text-anchor="middle">도로</text>
+              <rect x="40" y="84" width="240" height="28" fill="#bfe3fb" stroke="#9bcdf0"/>
+              <text x="150" y="102" text-anchor="middle">강</text>
+              <rect x="40" y="116" width="240" height="28" fill="#cdeedd" stroke="#a9dcc2"/>
+              <text x="150" y="134" text-anchor="middle">잔디 (안전)</text>
+              <rect x="40" y="148" width="240" height="28" fill="#c7ccd6" stroke="#aeb4c2"/>
+              <text x="150" y="166" text-anchor="middle">도로</text>
+            </g>
+            <!-- new lane spawn arrow -->
+            <line x1="150" y1="16" x2="150" y2="2" stroke="#3b6ff2" stroke-width="2" marker-end="url(#arrow2)"/>
+            <text x="215" y="12" font-size="10" fill="#3b6ff2" font-family="sans-serif">새 레인 생성 →</text>
+            <defs>
+              <marker id="arrow2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#3b6ff2"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <div class="step-head"><div class="step-num">4</div><h3>장애물 및 이동 오브젝트</h3></div>
+      <div class="step-body">
+        <div class="step-desc">
+          <ul>
+            <li>도로 레인: 자동차/트럭 등이 좌우로 일정 속도로 이동</li>
+            <li>강 레인(구현한다면): 통나무가 흐르고, 플레이어는 통나무 위에서만 생존 가능</li>
+            <li>레인마다 오브젝트 스폰 주기, 속도, 방향을 다르게 설정</li>
+          </ul>
+          <div class="checklist-box">
+            <ul class="checklist">
+              <li>최소 1종류 이상의 이동 장애물이 레인을 따라 반복적으로 등장</li>
+              <li>장애물 이동 속도/방향이 레인마다 다르게 설정 가능</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-img">
+          <svg viewBox="0 0 320 220">
+            <rect width="320" height="220" fill="#fbfbfd"/>
+            <!-- road lane -->
+            <rect x="20" y="40" width="280" height="46" fill="#c7ccd6"/>
+            <rect x="60" y="50" width="46" height="26" rx="5" fill="#e5484d"/>
+            <rect x="180" y="50" width="46" height="26" rx="5" fill="#3b6ff2"/>
+            <line x1="130" y1="63" x2="160" y2="63" stroke="#5b6472" stroke-width="2" marker-end="url(#arrow3)"/>
+            <!-- river lane -->
+            <rect x="20" y="110" width="280" height="46" fill="#bfe3fb"/>
+            <rect x="50" y="122" width="60" height="22" rx="6" fill="#a9754a"/>
+            <rect x="180" y="122" width="60" height="22" rx="6" fill="#a9754a"/>
+            <line x1="150" y1="133" x2="120" y2="133" stroke="#5b6472" stroke-width="2" marker-end="url(#arrow3)"/>
+            <defs>
+              <marker id="arrow3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#5b6472"/>
+              </marker>
+            </defs>
+            <text x="30" y="188" font-size="11" fill="#5b6472" font-family="sans-serif">도로: 차량 좌↔우 이동</text>
+            <text x="30" y="204" font-size="11" fill="#5b6472" font-family="sans-serif">강: 통나무 이동, 플레이어는 위에서만 생존</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+      <div class="step-head"><div class="step-num">5</div><h3>충돌 처리 및 게임 오버</h3></div>
+      <div class="step-body">
+        <div class="step-desc">
+          <ul>
+            <li>플레이어와 장애물(자동차 등) 충돌 시 게임 오버 처리</li>
+            <li>강 레인에서 통나무를 놓치면 물에 빠져 게임 오버(구현 시)</li>
+            <li>게임 오버 UI 및 재시작 기능</li>
+          </ul>
+          <div class="checklist-box">
+            <ul class="checklist">
+              <li>충돌 시 게임이 정지되고 게임 오버 화면이 표시됨</li>
+              <li>재시작 버튼으로 초기 상태로 되돌아감</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-img">
+          <svg viewBox="0 0 320 220">
+            <rect width="320" height="220" fill="#fbfbfd"/>
+            <rect x="40" y="30" width="240" height="160" rx="12" fill="#20242e"/>
+            <text x="160" y="90" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff" font-family="sans-serif">GAME OVER</text>
+            <text x="160" y="118" text-anchor="middle" font-size="13" fill="#c9cfda" font-family="sans-serif">최종 점수: 128</text>
+            <rect x="118" y="140" width="84" height="30" rx="15" fill="#3b6ff2"/>
+            <text x="160" y="160" text-anchor="middle" font-size="12" fill="#fff" font-family="sans-serif">재시작</text>
+            <!-- collision burst icon -->
+            <g transform="translate(160,30)">
+              <polygon points="0,-14 4,-4 14,0 4,4 0,14 -4,4 -14,0 -4,-4" fill="#e5484d"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step">
+      <div class="step-head"><div class="step-num">6</div><h3>카메라 추적</h3></div>
+      <div class="step-body">
+        <div class="step-desc">
+          <ul>
+            <li>플레이어가 전진할 때 카메라가 자연스럽게 따라오도록 구현</li>
+            <li>뒤로는 못 가게 하거나, 카메라 뒤로 밀려서 화면 밖으로 나가면 게임 오버 처리(선택)</li>
+          </ul>
+          <div class="checklist-box">
+            <ul class="checklist">
+              <li>카메라가 플레이어를 부드럽게 따라감</li>
+              <li>(선택) 너무 뒤처지면 페널티 발생</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-img">
+          <svg viewBox="0 0 320 220">
+            <rect width="320" height="220" fill="#fbfbfd"/>
+            <!-- vertical lane strip -->
+            <rect x="140" y="10" width="40" height="200" fill="#eef1f6" stroke="#d8dee8"/>
+            <!-- earlier player position (faded) -->
+            <circle cx="160" cy="160" r="9" fill="#f2883b" opacity="0.35"/>
+            <!-- current player -->
+            <circle cx="160" cy="100" r="10" fill="#f2883b"/>
+            <!-- camera frame (earlier) dashed -->
+            <rect x="90" y="120" width="140" height="90" fill="none" stroke="#c9cfda" stroke-width="2" stroke-dasharray="5 4"/>
+            <!-- camera frame (current) -->
+            <rect x="90" y="55" width="140" height="90" fill="none" stroke="#3b6ff2" stroke-width="2.5"/>
+            <line x1="230" y1="165" x2="230" y2="100" stroke="#3b6ff2" stroke-width="2" marker-end="url(#arrow4)"/>
+            <defs>
+              <marker id="arrow4" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#3b6ff2"/>
+              </marker>
+            </defs>
+            <text x="240" y="130" font-size="10" fill="#3b6ff2" font-family="sans-serif">카메라 이동</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 7 -->
+    <div class="step">
+      <div class="step-head"><div class="step-num">7</div><h3>점수 시스템 및 UI</h3></div>
+      <div class="step-body">
+        <div class="step-desc">
+          <ul>
+            <li>전진한 거리(칸 수)를 점수로 환산</li>
+            <li>현재 점수 및 최고 점수 UI 표시</li>
+            <li>게임 오버 시 최종 점수 표시</li>
+          </ul>
+          <div class="checklist-box">
+            <ul class="checklist">
+              <li>점수가 전진 거리에 비례해 증가</li>
+              <li>최고 기록 저장(선택: PlayerPrefs 활용)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-img">
+          <svg viewBox="0 0 320 220">
+            <rect width="320" height="220" fill="#fbfbfd"/>
+            <rect x="40" y="20" width="240" height="180" rx="14" fill="#eaf3ff" stroke="#b9d3f5"/>
+            <!-- score chip -->
+            <rect x="56" y="34" width="60" height="26" rx="8" fill="#3b6ff2"/>
+            <text x="86" y="51" text-anchor="middle" font-size="12" fill="#fff" font-family="sans-serif">점수 24</text>
+            <!-- best chip -->
+            <rect x="204" y="34" width="60" height="26" rx="8" fill="#f2883b"/>
+            <text x="234" y="51" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif">최고 51</text>
+            <!-- ground preview -->
+            <g transform="translate(160,150)">
+              <polygon points="0,-24 48,0 0,24 -48,0" fill="#dcecff" stroke="#b9d3f5"/>
+            </g>
+            <circle cx="160" cy="150" r="8" fill="#f2883b"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 8 -->
+    <div class="step">
+      <div class="step-head"><div class="step-num">8</div><h3>완성도 다듬기 (선택 심화 요소)</h3></div>
+      <div class="step-body">
+        <div class="step-desc">
+          <ul>
+            <li>사운드 효과(이동, 충돌, 게임 오버)</li>
+            <li>캐릭터 애니메이션(점프 모션)</li>
+            <li>난이도 조절(진행할수록 장애물 속도/밀도 증가)</li>
+            <li>다양한 캐릭터 스킨 선택 기능</li>
+            <li>모바일 터치/스와이프 입력 지원</li>
+          </ul>
+        </div>
+        <div class="step-img">
+          <svg viewBox="0 0 320 220">
+            <rect width="320" height="220" fill="#fbfbfd"/>
+            <g font-family="sans-serif" font-size="10" fill="#5b6472" text-anchor="middle">
+              <!-- sound -->
+              <g transform="translate(60,60)">
+                <rect x="-10" y="-8" width="10" height="16" fill="#3b6ff2"/>
+                <polygon points="0,-8 16,-18 16,18 0,8" fill="#3b6ff2"/>
+                <path d="M22,-10 Q30,0 22,10" stroke="#3b6ff2" fill="none" stroke-width="2"/>
+                <text y="34">사운드</text>
+              </g>
+              <!-- animation -->
+              <g transform="translate(140,60)">
+                <circle cx="0" cy="-14" r="6" fill="#2fa86a"/>
+                <path d="M0,-8 L0,6 M0,-2 L-10,-8 M0,-2 L10,-8 M0,6 L-8,18 M0,6 L8,14" stroke="#2fa86a" stroke-width="2.5" fill="none"/>
+                <text y="34">애니메이션</text>
+              </g>
+              <!-- difficulty gauge -->
+              <g transform="translate(220,60)">
+                <path d="M-16,4 A16,16 0 0 1 16,4" stroke="#f2883b" stroke-width="4" fill="none"/>
+                <line x1="0" y1="4" x2="10" y2="-8" stroke="#f2883b" stroke-width="2.5"/>
+                <text y="34">난이도</text>
+              </g>
+              <!-- skins -->
+              <g transform="translate(100,130)">
+                <circle cx="-10" cy="0" r="9" fill="#e5484d"/>
+                <circle cx="10" cy="0" r="9" fill="#3b6ff2"/>
+                <text y="26">스킨</text>
+              </g>
+              <!-- touch input -->
+              <g transform="translate(190,130)">
+                <path d="M-8,10 L-8,-6 Q-8,-10 -4,-10 Q0,-10 0,-6 L0,-2 Q4,-2 4,2 L4,10 Z" fill="#8b5cf6"/>
+                <path d="M12,-4 Q20,0 12,8" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+                <text y="26">터치 입력</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>실습용 안내문 · 각 단계는 이전 단계가 정상 작동한 뒤 다음으로 진행합니다.</footer>
+</div>
+</body>
+</html>
