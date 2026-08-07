@@ -11,6 +11,9 @@ public class EnemyDummy : MonoBehaviour
 
     private float currentHealth;
     private float attackTimer;
+
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
     private Renderer rend;
     private Color originalColor;
 
