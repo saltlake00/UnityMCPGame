@@ -42,6 +42,9 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
+            // 도로 위에 가만히 서 있어도 다가온 차에 치여야 한다 — 도착 순간(OnArrive)에만 검사하면
+            // 차가 플레이어를 그냥 통과해 버린다.
+            if (CheckCarHit()) return;
             Vector2Int dir = ReadInput();
             if (dir != Vector2Int.zero) TryMove(dir);
         }
@@ -95,14 +98,7 @@ public class PlayerController : MonoBehaviour
 
         if (lane.Type == LaneType.Road)
         {
-            foreach (var obs in lane.Obstacles)
-            {
-                if (obs.OverlapsX(transform.position.x))
-                {
-                    GameManager.Instance.GameOver();
-                    return;
-                }
-            }
+            CheckCarHit();
         }
         else if (lane.Type == LaneType.River)
         {
@@ -110,6 +106,22 @@ public class PlayerController : MonoBehaviour
             if (log != null) ridingLog = log;
             else GameManager.Instance.GameOver();
         }
+    }
+
+    // 지금 서 있는 칸이 도로이고 차와 겹치면 게임오버. 게임오버가 되면 true.
+    bool CheckCarHit()
+    {
+        Lane lane = LaneManager.Instance != null ? LaneManager.Instance.GetLane(GridPos.y) : null;
+        if (lane == null || lane.Type != LaneType.Road) return false;
+        foreach (var obs in lane.Obstacles)
+        {
+            if (obs.OverlapsX(transform.position.x))
+            {
+                if (GameManager.Instance != null) GameManager.Instance.GameOver();
+                return true;
+            }
+        }
+        return false;
     }
 
     void CheckDeath()
